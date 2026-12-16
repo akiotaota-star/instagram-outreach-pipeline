@@ -1,0 +1,28 @@
+{
+  "enabledMcpjsonServers": ["instagram-m1"],
+  "permissions": {
+    "allow": [
+      "mcp__instagram-m1__betriebsstatus",
+      "mcp__instagram-m1__rundenstatus",
+      "mcp__instagram-m1__outreach_bestand",
+      "mcp__instagram-m1__outreach_liste",
+      "mcp__instagram-m1__outreach_kontakt",
+      "mcp__instagram-m1__kontaktpruefung",
+      "mcp__instagram-m1__priorisierte_followups",
+      "mcp__instagram-m1__instagram_profil",
+      "mcp__instagram-m1__profil_merkliste",
+      "mcp__instagram-m1__vorbereitung",
+      "Read(~/Applications/Instagram-M1/**)",
+      "Edit(./berichte/**)"
+    ],
+    "ask": [
+      "mcp__instagram-m1__profil_bestaetigen"
+    ],
+    "deny": [
+      "Read(~/Applications/Instagram-M1/**/*token*)",
+      "Read(~/Applications/Instagram-M1/**/*.key)",
+      "Read(~/.ssh/**)",
+      "Edit(~/Applications/Instagram-M1/**)"
+    ]
+  }
+}
