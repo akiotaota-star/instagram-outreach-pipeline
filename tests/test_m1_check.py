@@ -55,6 +55,27 @@ class M1CheckTests(unittest.TestCase):
         status, _, _ = m1_check.check_mcp([sys.executable, "-c", "import sys; sys.exit(3)"])
         self.assertEqual(status, m1_check.MISSING)
 
+    def autostart(self, items, filevault="FileVault is On."):
+        return {name: status for status, name, _ in m1_check.check_autostart(items, filevault)}
+
+    def test_autostart_detects_claude_and_openlid(self):
+        result = self.autostart("Claude, OpenLid, Spotify\n")
+        self.assertEqual(result["Autostart Claude"], m1_check.OK)
+        self.assertEqual(result["Autostart OpenLid"], m1_check.OK)
+
+    def test_missing_claude_autostart_fails(self):
+        result = self.autostart("OpenLid\n")
+        self.assertEqual(result["Autostart Claude"], m1_check.MISSING)
+
+    def test_unreadable_login_items_only_warns(self):
+        result = self.autostart("")
+        self.assertEqual(result["Autostart Claude"], m1_check.WARN)
+        self.assertEqual(result["Autostart OpenLid"], m1_check.WARN)
+
+    def test_filevault_on_warns_about_manual_login(self):
+        self.assertEqual(self.autostart("Claude")["Nach Neustart"], m1_check.WARN)
+        self.assertEqual(self.autostart("Claude", "FileVault is Off.")["Nach Neustart"], m1_check.OK)
+
     def test_incomplete_workspace_fails(self):
         status, _, detail = m1_check.check_workspace(Path(self.tmp.name))
         self.assertEqual(status, m1_check.MISSING)

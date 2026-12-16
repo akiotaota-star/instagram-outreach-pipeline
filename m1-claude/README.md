@@ -11,8 +11,8 @@ Kontaktdaten und Kampagnendetails liegen nicht in diesem Repo. Sie kommen aus de
 | `CLAUDE.md` | Feste Regeln: kein Versand, Freigabe ab Nachricht 3, zuerst Kontaktprüfung |
 | `settings.json` | Lesende MCP-Werkzeuge laufen ohne Rückfrage, `profil_bestaetigen` fragt immer |
 | `runden/` | Prompts für die geplanten Aufgaben: Recherche, Follow-ups, Tagesbericht |
-| `einrichten.sh` | Legt `~/Claude-Outreach` an, ohne vorhandene Dateien zu überschreiben |
-| `m1_check.py` | Prüft Anwendung, MCP (11 Werkzeuge), Netzteil, OpenLid, Ruhezustand und Claude-App |
+| `einrichten.sh` | Legt `~/Claude-Outreach` an, ohne vorhandene Dateien zu überschreiben, und fragt nach dem Autostart von Claude |
+| `m1_check.py` | Prüft Anwendung, MCP (11 Werkzeuge), Netzteil, OpenLid, Ruhezustand, Claude-App, Autostarts und FileVault |
 
 ## Einrichtung am M1
 
@@ -39,6 +39,20 @@ Die Prüfung lässt sich jederzeit wiederholen:
 ## Deckeltest
 
 Bildschirm sperren (Ctrl-⌘-Q), den M1 am Netz 12 Minuten zuklappen und danach `~/Applications/Instagram-M1/Heimserver.command --status` aufrufen. Es müssen zwei Messpunkte mit geschlossenem Deckel erscheinen. Nach einem Neustart musst du dich einmal anmelden, sonst laufen OpenLid und Claude nicht.
+
+## Neustart und Stromausfall
+
+Damit der M1 nach einem Neustart von selbst weiterarbeitet, müssen drei Dinge stimmen:
+
+1. **Claude startet bei der Anmeldung.** `einrichten.sh` fragt im Terminal danach und trägt die App nur bei „j“ in die Anmeldeobjekte ein. Beim ersten Mal fragt macOS, ob das Terminal System Events steuern darf. Das musst du erlauben. Alternativ unter Systemeinstellungen > Allgemein > Anmeldeobjekte selbst hinzufügen.
+2. **OpenLid startet bei der Anmeldung.** Das stellst du in den OpenLid-Einstellungen ein.
+3. **Jemand meldet sich an.** Bei eingeschaltetem FileVault musst du nach jedem Neustart einmal am M1 das Passwort eingeben. Erst danach laufen OpenLid und Claude. Ist FileVault aus, kannst du die automatische Anmeldung unter Benutzer & Gruppen einschalten. Das ist bequemer, aber weniger sicher, falls der M1 gestohlen wird.
+
+Nach der Anmeldung öffnet sich die Claude-App. Geplante Aufgaben laufen dann wieder zu ihrer nächsten Uhrzeit. Remote Control musst du in der Session eventuell neu einschalten. Verpasste Runden werden nicht nachgeholt. Der Tagesbericht listet sie als fehlend.
+
+Bei einem kurzen Stromausfall läuft ein MacBook auf Akku weiter. `m1_check.py` meldet dann „Läuft auf Akku“, bis das Netzteil wieder Strom hat.
+
+`m1_check.py` prüft beide Autostarts und den FileVault-Status mit.
 
 ## Grenzen
 

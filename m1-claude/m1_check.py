@@ -83,6 +83,40 @@ def check_system():
                         "„Automatischen Ruhezustand am Netzteil verhindern“ einschalten.".format(sleep or "unbekannt")))
     results.append((OK, "Claude-App", "Installiert") if Path("/Applications/Claude.app").exists()
                    else (MISSING, "Claude-App", "Fehlt. Von claude.ai/download installieren und anmelden."))
+    results.extend(check_autostart(run(LOGIN_ITEMS_CMD), run(["/usr/bin/fdesetup", "status"])))
+    return results
+
+
+LOGIN_ITEMS_CMD = ["/usr/bin/osascript", "-e",
+                   'tell application "System Events" to get the name of every login item']
+
+
+def parse_login_items(text):
+    """osascript prints login items as 'A, B, C'."""
+    return {item.strip().lower() for item in text.split(",") if item.strip()}
+
+
+def check_autostart(login_items_output, filevault_output):
+    results = []
+    items = parse_login_items(login_items_output)
+    if not login_items_output.strip():
+        results.append((WARN, "Autostart Claude", "Anmeldeobjekte nicht lesbar oder leer. Unter "
+                        "Systemeinstellungen > Allgemein > Anmeldeobjekte prüfen."))
+    elif "claude" in items:
+        results.append((OK, "Autostart Claude", "Startet bei Anmeldung"))
+    else:
+        results.append((MISSING, "Autostart Claude", "Startet nicht bei Anmeldung. einrichten.sh erneut "
+                        "ausführen oder unter Anmeldeobjekte hinzufügen."))
+    if "openlid" in items:
+        results.append((OK, "Autostart OpenLid", "Startet bei Anmeldung"))
+    else:
+        results.append((WARN, "Autostart OpenLid", "Nicht in den Anmeldeobjekten gefunden. In den "
+                        "OpenLid-Einstellungen „Start bei Anmeldung“ prüfen."))
+    if "FileVault is On" in filevault_output:
+        results.append((WARN, "Nach Neustart", "FileVault ist an: Nach einem Neustart musst du dich "
+                        "einmal am M1 anmelden, erst dann laufen OpenLid und Claude."))
+    elif "FileVault is Off" in filevault_output:
+        results.append((OK, "Nach Neustart", "FileVault aus. Automatische Anmeldung lässt sich unter Benutzer & Gruppen einschalten."))
     return results
 
 
