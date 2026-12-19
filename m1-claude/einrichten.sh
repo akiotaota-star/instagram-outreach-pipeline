@@ -71,5 +71,5 @@ fi
 echo
 /usr/bin/python3 -I -B "$HERE/m1_check.py" --workspace "$WS" || true
 echo
-echo "Nächster Schritt: In der Claude-App den Ordner $WS öffnen, Remote Control einschalten"
-echo "und „Richte die Runden ein“ schreiben."
+echo "Nächster Schritt: In der Claude-App den Ordner $WS öffnen, den MCP-Server prüfen"
+echo "und zunächst nur betriebsstatus, outreach_bestand und rundenstatus lesen."

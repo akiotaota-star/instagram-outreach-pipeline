@@ -1,3 +1,5 @@
+# [Heim-M1 installieren und prüfen](M1.md)
+
 # Outreach Studio
 
 Eine persönliche Arbeitsoberfläche für Instagram-Erstkontakte: Profile importieren, nach Passung sortieren, öffentliche Belege prüfen und passende erste Nachrichten vorbereiten. **Jede Person richtet ihren eigenen Agenten ein**: Name, Rolle, Angebot, Zielgruppe, Sprache, Ton und eigene Einstiegsfragen.

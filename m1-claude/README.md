@@ -21,14 +21,14 @@ Kontaktdaten und Kampagnendetails liegen nicht in diesem Repo. Sie kommen aus de
 3. **Claude-App** installieren und anmelden.
 4. **Dieses Repo klonen und einrichten:**
    ```sh
-   git clone https://github.com/akiotaota-star/instagram-outreach-pipeline.git
+   git clone --branch m1-start https://github.com/akiotaota-star/instagram-outreach-pipeline.git
    cd instagram-outreach-pipeline
-   ./m1-claude/einrichten.sh
+   sh m1-claude/einrichten.sh
    ```
    Am Ende steht eine Prüfliste. Erst wenn sie „Bereit für den Dauerbetrieb“ meldet, ist alles da.
 5. **In der Claude-App** (Code-Tab) den Ordner `~/Claude-Outreach` öffnen und den MCP-Server `instagram-m1` freigeben, wenn danach gefragt wird.
 6. **Remote Control** für diese Session einschalten.
-7. Schreib „**Richte die Runden ein**“. Claude legt dann die geplanten Aufgaben aus `CLAUDE.md` an.
+7. Erst nach dem [Funktionstest](../M1.md) und Abgleich vorhandener Zeitpläne: Schreib „**Richte die Runden ein**“. Claude legt dann die geplanten Aufgaben aus `CLAUDE.md` an.
 
 Die Prüfung lässt sich jederzeit wiederholen:
 

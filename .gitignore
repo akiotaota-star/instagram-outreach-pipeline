@@ -12,3 +12,7 @@ __pycache__/
 .DS_Store
 ._*
 node_modules/
+
+*.zip
+*.csv
+*.bundle
